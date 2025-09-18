@@ -1,0 +1,16 @@
+{
+  "name": "library-management-system",
+  "version": "1.0.0",
+  "description": "A Library Management System with interactive CLI for managing books and members",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node src/test.js"
+  },
+  "keywords": ["library", "management", "cli", "books", "members"],
+  "author": "Infraspec Assignment",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
