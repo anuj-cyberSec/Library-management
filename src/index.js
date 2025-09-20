@@ -36,7 +36,7 @@ class LibraryCLI {
 
     /**
      * Handle user input
-     * @param {string} input - User input line
+     * param {string} input - User input line
      */
     handleInput(input) {
         if (input === '') {
@@ -70,7 +70,6 @@ class LibraryCLI {
 
     /**
      * Process commands from a file
-     * @param {string} filename - Path to the command file
      */
     async processFile(filename) {
         try {
@@ -88,7 +87,7 @@ class LibraryCLI {
                 const line = lines[i].trim();
                 
                 if (line === '' || line.startsWith('#')) {
-                    continue; // Skip empty lines and comments
+                    continue; 
                 }
 
                 const result = this.commandProcessor.processCommand(line);
@@ -145,7 +144,6 @@ async function main() {
     }
 }
 
-// Handle uncaught exceptions
 process.on('uncaughtException', (error) => {
     console.error('Uncaught Exception:', error.message);
     process.exit(1);
@@ -156,7 +154,6 @@ process.on('unhandledRejection', (reason, promise) => {
     process.exit(1);
 });
 
-// Start the application
 if (require.main === module) {
     main().catch((error) => {
         console.error('Application Error:', error.message);

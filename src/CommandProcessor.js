@@ -10,8 +10,6 @@ class CommandProcessor {
 
     /**
      * Parse a command string and extract command and arguments
-     * @param {string} commandLine - Raw command line string
-     * @returns {Object} Parsed command object with name and args
      */
     parseCommand(commandLine) {
         const trimmed = commandLine.trim();
@@ -59,8 +57,6 @@ class CommandProcessor {
 
     /**
      * Execute a parsed command
-     * @param {Object} command - Parsed command object
-     * @returns {Object} Result object with success status and message
      */
     executeCommand(command) {
         const { name, args } = command;
@@ -107,8 +103,6 @@ class CommandProcessor {
 
     /**
      * Handle add_book command
-     * @param {Array} args - Command arguments [title, author, copies]
-     * @returns {Object} Result object
      */
     handleAddBook(args) {
         if (args.length !== 3) {
@@ -133,8 +127,6 @@ class CommandProcessor {
 
     /**
      * Handle register_member command
-     * @param {Array} args - Command arguments [member_name]
-     * @returns {Object} Result object
      */
     handleRegisterMember(args) {
         if (args.length !== 1) {
@@ -150,8 +142,6 @@ class CommandProcessor {
 
     /**
      * Handle borrow_book command
-     * @param {Array} args - Command arguments [member_id, book_id]
-     * @returns {Object} Result object
      */
     handleBorrowBook(args) {
         if (args.length !== 2) {
@@ -177,8 +167,6 @@ class CommandProcessor {
 
     /**
      * Handle return_book command
-     * @param {Array} args - Command arguments [member_id, book_id]
-     * @returns {Object} Result object
      */
     handleReturnBook(args) {
         if (args.length !== 2) {
@@ -204,8 +192,6 @@ class CommandProcessor {
 
     /**
      * Handle check_availability command
-     * @param {Array} args - Command arguments [book_id]
-     * @returns {Object} Result object
      */
     handleCheckAvailability(args) {
         if (args.length !== 1) {
@@ -230,8 +216,6 @@ class CommandProcessor {
 
     /**
      * Handle display_member_books command
-     * @param {Array} args - Command arguments [member_id]
-     * @returns {Object} Result object
      */
     handleDisplayMemberBooks(args) {
         if (args.length !== 1) {
@@ -256,8 +240,6 @@ class CommandProcessor {
 
     /**
      * Handle display_library_status command
-     * @param {Array} args - Command arguments (none expected)
-     * @returns {Object} Result object
      */
     handleDisplayLibraryStatus(args) {
         if (args.length !== 0) {
@@ -272,7 +254,6 @@ class CommandProcessor {
 
     /**
      * Handle help command
-     * @returns {Object} Result object with help message
      */
     handleHelp() {
         const helpText = `
@@ -305,8 +286,6 @@ Examples:
 
     /**
      * Process a single command line
-     * @param {string} commandLine - Raw command line string
-     * @returns {Object} Result object with success status and message
      */
     processCommand(commandLine) {
         const command = this.parseCommand(commandLine);
@@ -315,7 +294,6 @@ Examples:
 
     /**
      * Get the library instance
-     * @returns {Library} Library instance
      */
     getLibrary() {
         return this.library;

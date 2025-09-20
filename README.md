@@ -1,76 +1,54 @@
 # Library Management System
 
-A comprehensive Library Management System built with Node.js that allows librarians to manage books, register members, and handle book borrowing/returning operations through both interactive CLI and file-based command processing.
+A simple library management system I built for the Infraspec assignment. It's a Node.js CLI application that lets you manage books and library members - pretty straightforward stuff!
 
-## Features
+## What it does
 
-### Core Operations
-- **Add Book** - Add new books to the library inventory with multiple copies support
-- **Register Member** - Register new library members with unique IDs
-- **Borrow Book** - Allow members to borrow available books (max 3 per member)
-- **Return Book** - Handle book returns with proper validation
-- **Check Book Availability** - Display available copies of any book
-- **Display Member Books** - Show all books currently borrowed by a member
-- **Display Library Status** - Show comprehensive library statistics
+You can:
+- Add books to the library (with multiple copies)
+- Register new members
+- Let members borrow books (max 3 per person)
+- Return books
+- Check what's available
+- See what someone has borrowed
+- Get an overview of the whole library
 
-### Key Features
-- **Interactive CLI** - User-friendly command-line interface
-- **File Processing** - Execute commands from text files
-- **Comprehensive Validation** - Detailed error handling and business rule enforcement
-- **In-Memory Storage** - Fast, efficient data management
-- **Exact Output Formatting** - Matches specified output format precisely
+The cool part is you can either use it interactively (type commands one by one) or run commands from a file.
 
-## Requirements
+## Getting started
 
-- Node.js 14.0.0 or higher
-- No external dependencies (uses only Node.js built-in modules)
-
-## Installation
-
-1. Clone or download the project
-2. Navigate to the project directory
-3. No additional installation required - uses only Node.js built-ins
-
-## Usage
-
-### Interactive Mode
-Start the interactive CLI where you can type commands one by one:
+You'll need Node.js 14+ installed. That's it - no other dependencies!
 
 ```bash
+# Interactive mode
 node src/index.js
-```
 
-### File Processing Mode
-Execute commands from a text file:
+# Run commands from a file
+node src/index.js sample_input.txt
 
-```bash
-node src/index.js <filename>
-```
-
-### Help
-Show usage information:
-
-```bash
+# Get help
 node src/index.js --help
 ```
 
-## Supported Commands
+## Commands
 
-| Command | Description | Example |
-|---------|-------------|---------|
-| `add_book "title" "author" copies` | Add book(s) to library | `add_book "The Great Gatsby" "F. Scott Fitzgerald" 2` |
-| `register_member "member_name"` | Register a new member | `register_member "Alice Johnson"` |
-| `borrow_book member_id book_id` | Member borrows a book | `borrow_book 1 1` |
-| `return_book member_id book_id` | Member returns a book | `return_book 1 1` |
-| `check_availability book_id` | Check available copies | `check_availability 1` |
-| `display_member_books member_id` | Show member's borrowed books | `display_member_books 1` |
-| `display_library_status` | Show library statistics | `display_library_status` |
-| `help` | Show available commands | `help` |
-| `exit` / `quit` | Exit the program | `exit` |
+| Command | What it does | Example |
+|---------|--------------|---------|
+| `add_book "title" "author" copies` | Adds a book | `add_book "1984" "George Orwell" 2` |
+| `register_member "name"` | Registers a member | `register_member "Alice"` |
+| `borrow_book member_id book_id` | Borrows a book | `borrow_book 1 1` |
+| `return_book member_id book_id` | Returns a book | `return_book 1 1` |
+| `check_availability book_id` | Shows available copies | `check_availability 1` |
+| `display_member_books member_id` | Shows what someone borrowed | `display_member_books 1` |
+| `display_library_status` | Shows library stats | `display_library_status` |
+| `help` | Shows this help | `help` |
+| `exit` | Quits the program | `exit` |
 
-## Sample Usage
+## How it works
 
-### Interactive Mode Example
+### Interactive mode
+Just run the app and start typing commands:
+
 ```bash
 $ node src/index.js
 Welcome to Library Management System!
@@ -79,110 +57,72 @@ Type "help" for available commands or "exit" to quit.
 library> add_book "1984" "George Orwell" 1
 Book "1984" by George Orwell added with book ID 1 (1 copies)
 
-library> register_member "Alice Johnson"
-Member registered with member ID 1: Alice Johnson
+library> register_member "Alice"
+Member registered with member ID 1: Alice
 
 library> borrow_book 1 1
 Book "1984" borrowed by member 1
-
-library> display_library_status
-Library Status - Total books: 1, Borrowed: 1, Available: 0
 
 library> exit
 Goodbye!
 ```
 
-### File Processing Example
-Create a file `commands.txt`:
-```
+### File mode
+Create a text file with commands and run it:
+
+```bash
+# commands.txt
 add_book "The Great Gatsby" "F. Scott Fitzgerald" 2
-register_member "Alice Johnson"
+register_member "Alice"
 borrow_book 1 1
 display_library_status
+
+# Run it
+node src/index.js commands.txt
 ```
 
-Execute the commands:
-```bash
-$ node src/index.js commands.txt
-Book "The Great Gatsby" by F. Scott Fitzgerald added with book ID 1 (2 copies)
-Member registered with member ID 1: Alice Johnson
-Book "The Great Gatsby" borrowed by member 1
-Library Status - Total books: 2, Borrowed: 1, Available: 1
-```
+## The rules
 
-## Business Rules
+- Book and member IDs start from 1 and go up automatically
+- Members can borrow max 3 books at once
+- Books can have multiple copies - each copy is tracked separately
+- You can't borrow books that don't exist or aren't available
+- You can't return books you didn't borrow
+- Books are matched by ID, not title (so you can have multiple books with the same title)
 
-1. **Auto-generated IDs**: Book IDs and Member IDs are incremental integers starting from 1
-2. **Borrowing Limit**: Maximum 3 books per member
-3. **Multiple Copies**: Books can have multiple copies - each copy is tracked independently
-4. **Validation Rules**:
-   - Cannot borrow non-existent books or invalid member IDs
-   - Cannot borrow when no copies are available
-   - Cannot exceed member borrowing limit
-   - Cannot return books that weren't borrowed by that member
-5. **Book Matching**: Done by book ID, not by title (multiple books can have same title)
-
-## Project Structure
+## Project structure
 
 ```
-library-management-system/
+infraspec/
 ├── src/
-│   ├── Book.js              # Book domain model
-│   ├── Member.js            # Member domain model
-│   ├── Library.js           # Main library management class
-│   ├── CommandProcessor.js  # Command parsing and execution
-│   └── index.js             # Main CLI application
-├── sample_input.txt         # Sample command file for testing
-├── package.json             # Node.js project configuration
-└── README.md               # This documentation
+│   ├── Book.js              # Book class
+│   ├── Member.js            # Member class  
+│   ├── Library.js           # Main library logic
+│   ├── CommandProcessor.js  # Handles command parsing
+│   └── index.js             # CLI entry point
+├── sample_input.txt         # Test commands
+├── package.json
+└── README.md
 ```
-
-## Architecture
-
-### Domain Models
-- **Book**: Represents a book with title, author, and copy management
-- **Member**: Represents a library member with borrowing capabilities
-- **Library**: Main orchestrator managing books, members, and operations
-
-### Design Patterns
-- **Command Pattern**: Used for command processing and execution
-- **Domain-Driven Design**: Clear separation of business logic and infrastructure
-- **Single Responsibility**: Each class has a focused responsibility
-
-### Error Handling
-- Comprehensive validation for all operations
-- Detailed error messages for debugging
-- Graceful handling of edge cases
-- Input validation and type checking
 
 ## Testing
 
-The system includes a sample input file (`sample_input.txt`) that demonstrates all functionality and produces the exact expected output format.
+I included a `sample_input.txt` file that tests all the functionality. Try it out:
 
-Run the test:
 ```bash
 node src/index.js sample_input.txt
 ```
 
-## Development
+## Code structure
 
-### Code Conventions
-- ES6+ JavaScript features
-- Clear, descriptive variable and function names
-- Comprehensive JSDoc comments
-- Consistent indentation and formatting
-- Error handling for all operations
+I tried to keep it clean and simple:
+- Each class has one job
+- Commands are parsed and executed separately
+- Error handling is built in
+- Everything is in-memory (no database needed for this assignment)
 
-### Extensibility
-The modular design allows for easy extension:
-- Add new command types in `CommandProcessor.js`
-- Extend domain models with additional properties
-- Add new validation rules in the respective classes
+The code uses modern JavaScript features and has decent error messages when things go wrong.
 
 ## License
 
-MIT License - This project is created for educational purposes as part of the Infraspec assignment.
-
-## Author
-
-Created as part of Infraspec technical assignment - Library Management System implementation.
+MIT - This was built for the Infraspec assignment.

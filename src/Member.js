@@ -12,7 +12,6 @@ class Member {
 
     /**
      * Check if member can borrow more books
-     * @returns {boolean} true if under borrowing limit
      */
     canBorrow() {
         return this.borrowedBooks.size < this.maxBorrowLimit;
@@ -20,8 +19,6 @@ class Member {
 
     /**
      * Check if member has borrowed a specific book
-     * @param {number} bookId - ID of the book to check
-     * @returns {boolean} true if member has borrowed the book
      */
     hasBorrowed(bookId) {
         return this.borrowedBooks.has(bookId);
@@ -29,8 +26,6 @@ class Member {
 
     /**
      * Borrow a book
-     * @param {Book} book - Book object to borrow
-     * @returns {boolean} true if successfully borrowed
      */
     borrowBook(book) {
         if (!this.canBorrow()) {
@@ -50,8 +45,6 @@ class Member {
 
     /**
      * Return a book
-     * @param {number} bookId - ID of the book to return
-     * @returns {boolean} true if successfully returned
      */
     returnBook(bookId) {
         if (!this.borrowedBooks.has(bookId)) {
@@ -68,7 +61,6 @@ class Member {
 
     /**
      * Get all borrowed books
-     * @returns {Array} Array of borrowed book objects
      */
     getBorrowedBooks() {
         return Array.from(this.borrowedBooks.values());
@@ -76,7 +68,6 @@ class Member {
 
     /**
      * Get member information as string
-     * @returns {string} formatted member information
      */
     toString() {
         return `${this.name}`;

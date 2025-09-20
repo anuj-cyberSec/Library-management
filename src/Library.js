@@ -15,10 +15,6 @@ class Library {
 
     /**
      * Add a new book to the library
-     * @param {string} title - Book title
-     * @param {string} author - Book author
-     * @param {number} copies - Number of copies to add
-     * @returns {Object} Result object with success status and message
      */
     addBook(title, author, copies) {
         try {
@@ -40,8 +36,6 @@ class Library {
 
     /**
      * Register a new member
-     * @param {string} name - Member name
-     * @returns {Object} Result object with success status and message
      */
     registerMember(name) {
         try {
@@ -63,9 +57,6 @@ class Library {
 
     /**
      * Borrow a book for a member
-     * @param {number} memberId - Member ID
-     * @param {number} bookId - Book ID
-     * @returns {Object} Result object with success status and message
      */
     borrowBook(memberId, bookId) {
         try {
@@ -126,9 +117,6 @@ class Library {
 
     /**
      * Return a book from a member
-     * @param {number} memberId - Member ID
-     * @param {number} bookId - Book ID
-     * @returns {Object} Result object with success status and message
      */
     returnBook(memberId, bookId) {
         try {
@@ -181,8 +169,6 @@ class Library {
 
     /**
      * Check availability of a book
-     * @param {number} bookId - Book ID
-     * @returns {Object} Result object with success status and message
      */
     checkAvailability(bookId) {
         try {
@@ -210,8 +196,6 @@ class Library {
 
     /**
      * Display books borrowed by a member
-     * @param {number} memberId - Member ID
-     * @returns {Object} Result object with success status and message
      */
     displayMemberBooks(memberId) {
         try {
@@ -250,7 +234,6 @@ class Library {
 
     /**
      * Display overall library status
-     * @returns {Object} Result object with success status and message
      */
     displayLibraryStatus() {
         try {
@@ -278,8 +261,6 @@ class Library {
 
     /**
      * Get book by ID
-     * @param {number} bookId - Book ID
-     * @returns {Book|null} Book object or null if not found
      */
     getBook(bookId) {
         return this.books.get(bookId) || null;
@@ -287,8 +268,6 @@ class Library {
 
     /**
      * Get member by ID
-     * @param {number} memberId - Member ID
-     * @returns {Member|null} Member object or null if not found
      */
     getMember(memberId) {
         return this.members.get(memberId) || null;

@@ -1,7 +1,3 @@
-/**
- * Book class represents a book in the library system
- * Each book has a unique ID, title, author, and multiple copies
- */
 class Book {
     constructor(id, title, author, totalCopies) {
         this.id = id;
@@ -22,7 +18,6 @@ class Book {
 
     /**
      * Borrow a copy of the book
-     * @returns {boolean} true if successfully borrowed, false if no copies available
      */
     borrow() {
         if (this.availableCopies > 0) {
@@ -35,7 +30,6 @@ class Book {
 
     /**
      * Return a copy of the book
-     * @returns {boolean} true if successfully returned, false if no copies were borrowed
      */
     returnBook() {
         if (this.borrowedCopies > 0) {
@@ -48,7 +42,6 @@ class Book {
 
     /**
      * Get the number of available copies
-     * @returns {number} number of available copies
      */
     getAvailableCopies() {
         return this.availableCopies;
@@ -56,7 +49,6 @@ class Book {
 
     /**
      * Get book information as string
-     * @returns {string} formatted book information
      */
     toString() {
         return `"${this.title}" by ${this.author}`;
